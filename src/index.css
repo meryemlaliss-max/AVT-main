@@ -1,0 +1,501 @@
+@import "tailwindcss";
+
+@theme {
+  /* shadcn-style semantic tokens (the cinematic hero reads these) */
+  --color-background: #0a1120;
+  --color-foreground: #eef2fa;
+  --color-card: #111d33;
+  --color-card-foreground: #eef2fa;
+  --color-muted-foreground: #9aabc7;
+  --color-border: #27395a;
+  --color-input: #27395a;
+  --color-ring: #5b8cff;
+  --color-primary: #2f6bff;
+  --color-primary-foreground: #ffffff;
+
+  /* page surfaces */
+  --color-ink: #0a1120;
+  --color-ink-2: #0d1626;
+  --color-panel: #111d33;
+  --color-panel-2: #16243d;
+  --color-line: #27395a;
+  --color-paper: #eef2fa;
+  --color-muted: #9aabc7;
+
+  /* QC language */
+  --color-accent: #5b8cff;
+  --color-pass: #34d399;
+  --color-fail: #fb7185;
+
+  /* legacy aliases still referenced by the QC components */
+  --color-amber: #f2b455;
+  --color-mint: #34d399;
+  --color-coral: #fb7185;
+
+  --font-sans: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --font-mono: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --font-arabic: "Helvetica Neue", Helvetica, Arial, "Noto Naskh Arabic", "Segoe UI", "Geeza Pro", sans-serif;
+
+  --animate-cue: cue 700ms cubic-bezier(0.22, 0.8, 0.2, 1) both;
+  --animate-rise: rise 1000ms cubic-bezier(0.22, 0.8, 0.2, 1) both;
+}
+
+:root {
+  --dh-accent: #2f6bff;
+  --dh-on-accent: #ffffff;
+  --dh-raised: #0e1a30;
+  --dh-edge: #27395a;
+  --dh-fg: #eaf0ff;
+  --dh-faint: #6b7c99;
+
+  /* Inline SVG charts read these, so they follow the theme too. */
+  --chart-ink: #e9ebe6;
+  --chart-dim: #8d96a3;
+  --chart-line: #262d38;
+  --chart-well: #12161d;
+}
+
+@keyframes cue {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    background-color: var(--color-background);
+    overflow-x: clip;
+  }
+
+  body {
+    background-color: var(--color-background);
+    overflow-x: clip;
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* Grid backdrop: the same 60px technical grid the hero uses, faded at the edges. */
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background-image:
+      linear-gradient(to right, rgb(238 242 250 / 0.045) 1px, transparent 1px),
+      linear-gradient(to bottom, rgb(238 242 250 / 0.045) 1px, transparent 1px);
+    background-size: 60px 60px;
+    mask-image: radial-gradient(ellipse at 50% 25%, black 0%, transparent 72%);
+    -webkit-mask-image: radial-gradient(ellipse at 50% 25%, black 0%, transparent 72%);
+  }
+
+  /* Film grain across the whole document. */
+  body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    opacity: 0.03;
+    background: url('data:image/svg+xml;base64,PHN2ZyB2aWV3Qm94PSIwIDAgMjAwIDIwMCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48ZmlsdGVyIGlkPSJuIj48ZmVUdXJidWxlbmNlIHR5cGU9ImZyYWN0YWxOb2lzZSIgYmFzZUZyZXF1ZW5jeT0iMC44IiBudW1PY3RhdmVzPSIzIiBzdGl0Y2hUaWxlcz0ic3RpdGNoIi8+PC9maWx0ZXI+PHJlY3Qgd2lkdGg9IjEwMCUiIGhlaWdodD0iMTAwJSIgZmlsdGVyPSJ1cmwoI24pIi8+PC9zdmc+');
+  }
+
+  ::selection {
+    background-color: var(--color-accent);
+    color: #04070d;
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 3px;
+  }
+}
+
+@layer components {
+  /* Physical panel: the card material from the hero, at section scale. */
+  .panel {
+    border-radius: 1.25rem;
+    border: 1px solid rgb(255 255 255 / 0.06);
+    background: linear-gradient(160deg, #0d1930 0%, #070e1a 100%);
+    box-shadow:
+      0 24px 60px -30px rgb(0 0 0 / 0.9),
+      0 10px 24px -18px rgb(0 0 0 / 0.8),
+      inset 0 1px 1px rgb(255 255 255 / 0.07),
+      inset 0 -1px 1px rgb(0 0 0 / 0.6);
+  }
+
+  .section-card {
+    border-radius: 2rem;
+    border: 1px solid rgb(255 255 255 / 0.06);
+    background: radial-gradient(120% 140% at 0% 0%, #0e1b33 0%, #070d19 55%, #060a12 100%);
+    box-shadow:
+      0 50px 120px -40px rgb(0 0 0 / 0.95),
+      0 20px 40px -30px rgb(0 0 0 / 0.9),
+      inset 0 1px 2px rgb(255 255 255 / 0.1),
+      inset 0 -2px 4px rgb(0 0 0 / 0.8);
+  }
+
+  .section-card--lift {
+    background: radial-gradient(120% 140% at 0% 0%, #12203a 0%, #0a1222 55%, #070d19 100%);
+  }
+
+  /* Silver-matte display type, the hero's headline treatment. */
+  .silver {
+    background-image: linear-gradient(180deg, #ffffff 0%, #9db0d2 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    filter: drop-shadow(0 12px 24px rgb(0 0 0 / 0.55)) drop-shadow(0 3px 6px rgb(0 0 0 / 0.45));
+  }
+
+  /* Glass chrome for the HUD, rail and floating labels. */
+  .glass {
+    background: linear-gradient(135deg, rgb(16 28 52 / 0.9) 0%, rgb(8 16 31 / 0.9) 100%);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    box-shadow:
+      0 0 0 1px rgb(255 255 255 / 0.1),
+      0 25px 50px -12px rgb(0 0 0 / 0.8),
+      inset 0 1px 1px rgb(255 255 255 / 0.2),
+      inset 0 -1px 1px rgb(0 0 0 / 0.5);
+  }
+
+  /* Tactile button, matching the hero's physical controls. */
+  .tactile {
+    background: linear-gradient(180deg, #17233c 0%, #0b1220 100%);
+    box-shadow:
+      0 0 0 1px rgb(255 255 255 / 0.08),
+      0 2px 4px rgb(0 0 0 / 0.6),
+      0 12px 24px -8px rgb(0 0 0 / 0.8),
+      inset 0 1px 1px rgb(255 255 255 / 0.12),
+      inset 0 -2px 5px rgb(0 0 0 / 0.7);
+    transition: transform 220ms cubic-bezier(0.23, 1, 0.32, 1), box-shadow 220ms ease;
+  }
+
+  .tactile:hover {
+    transform: translateY(-2px);
+  }
+
+  .tactile:active {
+    transform: translateY(1px);
+  }
+
+  .hairline {
+    border: 1px solid rgb(255 255 255 / 0.07);
+  }
+
+  /* Expandable explainer: native <details>, no JavaScript. */
+  .explain {
+    border-top: 1px solid rgb(255 255 255 / 0.1);
+    padding-top: 0.7rem;
+  }
+
+  .explain > summary {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    cursor: pointer;
+    list-style: none;
+    font-family: var(--font-mono);
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--color-accent);
+  }
+
+  .explain > summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .explain-mark {
+    display: grid;
+    place-items: center;
+    width: 14px;
+    height: 14px;
+    border-radius: 999px;
+    border: 1px solid rgb(91 140 255 / 0.45);
+    font-size: 11px;
+    line-height: 1;
+    transition: transform 160ms ease;
+  }
+
+  .explain[open] > summary .explain-mark {
+    transform: rotate(45deg);
+  }
+
+  .explain-body {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+    padding-top: 0.6rem;
+    max-width: 68ch;
+    font-size: 12.5px;
+    line-height: 1.7;
+    color: var(--color-muted);
+  }
+
+  .explain-body a {
+    color: var(--color-paper);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ------------------------------------------------------------------ *
+ * Light theme. The same semantic tokens, re-pointed, so every utility
+ * that reads --color-paper, --color-line and the rest flips at once.
+ * Unlayered, so it wins over the @theme defaults.
+ * ------------------------------------------------------------------ */
+[data-theme="light"] {
+  --color-background: #e9eefa;
+  --color-foreground: #101a2c;
+  --color-card: #ffffff;
+  --color-card-foreground: #101a2c;
+  --color-muted-foreground: #55668a;
+  --color-border: #d3ddeb;
+  --color-input: #d3ddeb;
+  --color-ring: #1e56e0;
+  --color-primary: #1e56e0;
+  --color-primary-foreground: #ffffff;
+
+  --color-ink: #eef2fb;
+  --color-ink-2: #e4ebf8;
+  --color-panel: #ffffff;
+  --color-panel-2: #f2f6fd;
+  --color-line: #d3ddeb;
+  --color-paper: #101a2c;
+  --color-muted: #55668a;
+
+  --color-accent: #1e56e0;
+  --color-pass: #0c8f61;
+  --color-fail: #cf3f57;
+  --color-amber: #a96c12;
+  --color-mint: #0c8f61;
+  --color-coral: #cf3f57;
+
+  --dh-accent: #1e56e0;
+  --dh-raised: #ffffff;
+  --dh-edge: #cdd8e9;
+  --dh-fg: #101a2c;
+  --dh-faint: #64748f;
+
+  --chart-ink: #101a2c;
+  --chart-dim: #55668a;
+  --chart-line: #c9d4e6;
+  --chart-well: #eef3fb;
+
+  color-scheme: light;
+}
+
+[data-theme="light"] body::before {
+  background-image:
+    linear-gradient(to right, rgb(16 26 44 / 0.055) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(16 26 44 / 0.055) 1px, transparent 1px);
+}
+
+[data-theme="light"] body::after {
+  opacity: 0.018;
+}
+
+[data-theme="light"] ::selection {
+  background-color: rgb(30 86 224 / 0.18);
+  color: #101a2c;
+}
+
+[data-theme="light"] .panel {
+  border-color: rgb(16 26 44 / 0.08);
+  background: linear-gradient(160deg, #ffffff 0%, #eef3fb 100%);
+  box-shadow:
+    0 24px 50px -32px rgb(23 42 74 / 0.4),
+    0 8px 18px -14px rgb(23 42 74 / 0.3),
+    inset 0 1px 0 rgb(255 255 255 / 0.9);
+}
+
+[data-theme="light"] .section-card {
+  border-color: rgb(16 26 44 / 0.08);
+  background: radial-gradient(120% 140% at 0% 0%, #ffffff 0%, #eef3fb 55%, #e7eef9 100%);
+  box-shadow:
+    0 50px 100px -46px rgb(23 42 74 / 0.45),
+    0 16px 32px -28px rgb(23 42 74 / 0.35),
+    inset 0 1px 0 rgb(255 255 255 / 0.9);
+}
+
+[data-theme="light"] .section-card--lift {
+  background: radial-gradient(120% 140% at 0% 0%, #ffffff 0%, #e9f0fb 55%, #e2eaf7 100%);
+}
+
+[data-theme="light"] .silver {
+  background-image: linear-gradient(180deg, #1a2942 0%, #4a6088 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 10px 22px rgb(23 42 74 / 0.16));
+}
+
+[data-theme="light"] .glass {
+  background: linear-gradient(135deg, rgb(255 255 255 / 0.94) 0%, rgb(238 244 253 / 0.9) 100%);
+  box-shadow:
+    0 0 0 1px rgb(16 26 44 / 0.08),
+    0 18px 40px -18px rgb(23 42 74 / 0.35),
+    inset 0 1px 0 rgb(255 255 255 / 0.95);
+}
+
+[data-theme="light"] .tactile {
+  background: linear-gradient(180deg, #ffffff 0%, #e9eff9 100%);
+  box-shadow:
+    0 0 0 1px rgb(16 26 44 / 0.09),
+    0 2px 4px rgb(23 42 74 / 0.12),
+    0 12px 24px -12px rgb(23 42 74 / 0.3),
+    inset 0 1px 0 rgb(255 255 255 / 0.95);
+}
+
+[data-theme="light"] .hairline {
+  border-color: rgb(16 26 44 / 0.1);
+}
+
+[data-theme="light"] .explain {
+  border-top-color: rgb(16 26 44 / 0.12);
+}
+
+[data-theme="light"] .explain-mark {
+  border-color: rgb(30 86 224 / 0.45);
+}
+
+/* Device frames keep their dark screen: a player reads as a screen. */
+[data-theme="light"] .screen-shell {
+  background: linear-gradient(155deg, #fbfdff 0%, #e6edf8 26%, #cdd9ea 100%);
+  border-color: #c6d3e5;
+  box-shadow:
+    0 40px 80px -30px rgb(23 42 74 / 0.45),
+    0 12px 26px -18px rgb(23 42 74 / 0.3),
+    inset 0 1px 0 rgb(255 255 255 / 0.9);
+}
+
+/* ------------------------------------------------------------------ *
+ * Liquid Glass: floating buttons and reader panels.
+ * Translucent fill, backdrop blur and saturation, a thin light border,
+ * an inner highlight and a soft top reflection.
+ * ------------------------------------------------------------------ */
+.liquid-glass {
+  position: relative;
+  isolation: isolate;
+  border: 1px solid rgb(255 255 255 / 0.24);
+  background:
+    linear-gradient(145deg, rgb(255 255 255 / 0.18) 0%, rgb(255 255 255 / 0.05) 48%, rgb(255 255 255 / 0.12) 100%);
+  backdrop-filter: blur(20px) saturate(170%);
+  -webkit-backdrop-filter: blur(20px) saturate(170%);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.5),
+    inset 0 -1px 0 rgb(0 0 0 / 0.3),
+    0 16px 40px -18px rgb(0 0 0 / 0.8),
+    0 2px 8px rgb(0 0 0 / 0.35);
+}
+
+.liquid-glass::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background: linear-gradient(165deg, rgb(255 255 255 / 0.28) 0%, transparent 42%);
+  opacity: 0.7;
+  pointer-events: none;
+}
+
+.liquid-glass::after {
+  content: "";
+  position: absolute;
+  left: 8%;
+  right: 22%;
+  top: 1px;
+  height: 38%;
+  z-index: -1;
+  border-radius: inherit;
+  background: linear-gradient(180deg, rgb(255 255 255 / 0.22), transparent);
+  filter: blur(1px);
+  pointer-events: none;
+}
+
+.liquid-glass--panel {
+  border-color: rgb(255 255 255 / 0.2);
+  background:
+    linear-gradient(155deg, rgb(24 40 68 / 0.92) 0%, rgb(10 18 34 / 0.94) 60%, rgb(14 24 44 / 0.9) 100%);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.28),
+    inset 0 -1px 0 rgb(0 0 0 / 0.45),
+    0 40px 90px -30px rgb(0 0 0 / 0.9),
+    0 8px 24px rgb(0 0 0 / 0.5);
+}
+
+@supports not ((backdrop-filter: blur(2px)) or (-webkit-backdrop-filter: blur(2px))) {
+  .liquid-glass {
+    background: #16243d;
+  }
+
+  .liquid-glass--panel {
+    background: #0e1a30;
+  }
+}
+
+[data-theme="light"] .liquid-glass {
+  border-color: rgb(255 255 255 / 0.85);
+  background: linear-gradient(145deg, rgb(255 255 255 / 0.72) 0%, rgb(236 243 253 / 0.5) 100%);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.95),
+    inset 0 -1px 0 rgb(23 42 74 / 0.12),
+    0 16px 36px -18px rgb(23 42 74 / 0.4),
+    0 2px 8px rgb(23 42 74 / 0.16);
+}
+
+[data-theme="light"] .liquid-glass--panel {
+  background: linear-gradient(155deg, rgb(255 255 255 / 0.96) 0%, rgb(238 244 253 / 0.94) 100%);
+}
+
+@supports not ((backdrop-filter: blur(2px)) or (-webkit-backdrop-filter: blur(2px))) {
+  [data-theme="light"] .liquid-glass {
+    background: #ffffff;
+  }
+
+  [data-theme="light"] .liquid-glass--panel {
+    background: #f4f8fe;
+  }
+}

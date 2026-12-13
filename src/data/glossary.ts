@@ -1,0 +1,100 @@
+export type Acronym = { term: string; name: string; definition: string }
+export type Concept = { term: string; definition: string }
+export type Platform = { name: string; architecture: string; role: string }
+
+export const acronyms: Acronym[] = [
+  { term: 'AD', name: 'Audio Description', definition: 'Vocal narration of crucial visual actions, body language and settings for blind and partially sighted viewers.' },
+  { term: 'AI', name: 'Artificial Intelligence', definition: 'Systems performing cognitive tasks such as visual pattern recognition, semantic synthesis and context-dependent translation.' },
+  { term: 'ASR', name: 'Automatic Speech Recognition', definition: 'Machine learning that transcribes acoustic speech into timestamped digital text.' },
+  { term: 'AVT', name: 'Audiovisual Translation', definition: 'Transferring multimodal texts across languages and semiotic codes: subtitling, dubbing and accessibility.' },
+  { term: 'CapEx', name: 'Capital Expenditure', definition: 'Upfront investment in permanent infrastructure, local hardware, licences and security dongles.' },
+  { term: 'CAT', name: 'Computer-Assisted Translation', definition: 'Software that assists translators with translation memories, term bases and automated quality metrics.' },
+  { term: 'CPL', name: 'Characters Per Line', definition: 'Spatial metric for the maximum characters on one subtitle line: typically 37-42 for Latin scripts, 30-34 for Arabic.' },
+  { term: 'CPS', name: 'Characters Per Second', definition: 'Temporal reading-speed metric: characters displayed per second of screen time.' },
+  { term: 'DAT', name: 'Didactic Audiovisual Translation', definition: 'Pedagogical use of AVT modes to build foreign-language and intercultural competence.' },
+  { term: 'ELIS', name: 'European Language Industry Survey', definition: 'Annual pan-European survey of economic trends, technology and workforce practice in translation.' },
+  { term: 'FAR', name: 'Functional, Acceptability, Readability', definition: "Jan Pedersen's empirical framework for evaluating subtitle quality." },
+  { term: 'IaaS', name: 'Infrastructure as a Service', definition: 'Cloud-hosted computing infrastructure accessed over secure internet protocols.' },
+  { term: 'ISO 17100', name: 'International Translation Standard', definition: 'Global quality standard for translation processes, resource qualifications and technical assurance.' },
+  { term: 'LLM', name: 'Large Language Model', definition: 'Deep learning models trained on large text corpora to predict and transform language from prompts.' },
+  { term: 'LSP', name: 'Language Service Provider', definition: 'A commercial enterprise managing translation, localisation, accessibility and multilingual media pipelines.' },
+  { term: 'MLLM', name: 'Multimodal Large Language Model', definition: 'Models that process and generate several data types at once: text, video frames and audio.' },
+  { term: 'MSA', name: 'Modern Standard Arabic', definition: 'The formal literary register of Arabic used in broadcasting, academia and interlingual subtitling.' },
+  { term: 'MT', name: 'Machine Translation', definition: 'Automated translation of text or speech between natural languages.' },
+  { term: 'NER / NTR', name: 'Live Subtitling Accuracy Models', definition: 'Formulaic models calculating word accuracy and semantic transfer in real-time respeaking.' },
+  { term: 'NMT', name: 'Neural Machine Translation', definition: 'Machine translation architecture using deep neural networks to model contextual sequence probabilities.' },
+  { term: 'OpEx', name: 'Operating Expenditure', definition: 'Ongoing service and platform costs, usually billed monthly or by usage.' },
+  { term: 'OTT', name: 'Over-The-Top', definition: 'Streaming film, episodic television and audio directly to consumers over the internet.' },
+  { term: 'PaaS', name: 'Platform as a Service', definition: 'Managed cloud ecosystems providing the framework and tools to build, deploy and scale applications.' },
+  { term: 'PE', name: 'Post-Editing', definition: 'Revising machine-generated drafts to professional publication standard.' },
+  { term: 'PM', name: 'Project Manager', definition: 'Operations lead for scheduling, resourcing, pipelines, QC and client delivery within an LSP.' },
+  { term: 'QA / QC', name: 'Quality Assurance / Quality Control', definition: 'Procedures that test and enforce technical and linguistic specifications before delivery.' },
+  { term: 'SaaS', name: 'Software as a Service', definition: 'Centrally hosted software accessed through a browser on subscription.' },
+  { term: 'SDH', name: 'Subtitling for the Deaf & Hard of Hearing', definition: 'Accessible subtitles adding character identifiers, Foley and music cues.' },
+  { term: 'SMT', name: 'Statistical Machine Translation', definition: 'Legacy paradigm generating translations from statistical models of bilingual corpora.' },
+  { term: 'STS', name: 'Speech-to-Speech Translation', definition: 'End-to-end systems that translate spoken input and generate natural spoken audio in the target language.' },
+  { term: 'TM', name: 'Translation Memory', definition: 'A database of previously translated segments stored with their source text for reuse.' },
+  { term: 'TTS', name: 'Text-to-Speech', definition: 'Synthesis systems converting written text into spoken audio.' },
+  { term: 'VOD', name: 'Video on Demand', definition: 'Interactive distribution letting viewers access video whenever they choose.' },
+  { term: 'WPM', name: 'Words Per Minute', definition: 'Metric for spoken delivery or reading rate by words processed per minute.' },
+]
+
+export const concepts: Concept[] = [
+  { term: 'Audio waveform', definition: 'A graph of signal amplitude in decibels against time, used to align cues with speech boundaries.' },
+  { term: 'Auto-fade / auto-dipping', definition: 'Automated DSP that lowers background audio while a voiceover or description track is active.' },
+  { term: 'Burning & encoding (hardcoding)', definition: 'Permanently embedding subtitle graphics into the video pixel stream to produce a flattened file.' },
+  { term: 'Cloud turn', definition: 'The industry shift from desktop software and dongles to collaborative cloud SaaS platforms.' },
+  { term: 'Condensation & omission', definition: 'Editing out redundancies, false starts and fillers so dialogue fits reading-speed and line limits.' },
+  { term: 'Diff summary', definition: 'A revision view showing deleted text in red and inserted text in green between file versions.' },
+  { term: 'Hallucination (AI)', definition: 'An LLM inventing facts, names or dialogue lines absent from the source.' },
+  { term: 'Line breaking & segmentation', definition: 'Dividing subtitle text over one or two lines on natural syntactic units.' },
+  { term: 'Multimodality', definition: 'Integration of visuals, speech, sound effects, music and written text to carry meaning.' },
+  { term: 'Multitenancy', definition: 'A single application instance serving multiple customer organisations with isolated data.' },
+  { term: 'Pivot translation', definition: 'Translating an intermediary master script, usually English, into further target languages.' },
+  { term: 'Post-editing (PE)', definition: 'Reviewing machine output for professional, technical and cultural standards.' },
+  { term: 'Prefabricated orality', definition: 'Scripted dialogue written to imitate the cadence and spontaneity of natural speech.' },
+  { term: 'Reading speed (display rate)', definition: 'Characters per second or words per minute a viewer must read on screen.' },
+  { term: 'Rythmo-band', definition: 'A scrolling strip beneath dubbing video cueing voice actors on pacing, duration and pauses.' },
+  { term: 'Shot change', definition: 'A cut or transition between camera perspectives; a subtitle lingering across one causes cut-crossing.' },
+  { term: 'Spotting (cueing)', definition: 'Setting precise in- and out-timecodes so cues align with dialogue and cuts.' },
+  { term: 'Subtitle template (master file)', definition: 'A pre-timed file with exact source timecodes and dialogue for translating into other languages.' },
+  { term: 'Threefold synchrony', definition: 'Dubbing sync across phonetic (lips), kinetic (body) and isochrony (utterance duration).' },
+]
+
+export const platforms: Platform[] = [
+  {
+    name: 'OOONA Tools / Edu / Go',
+    architecture: 'Cloud SaaS suite · OOONA.net',
+    role: 'Leading subtitling, captioning and QC workstation with integrated video players, shot-cut detection and customisable reading-speed metrics.',
+  },
+  {
+    name: 'ZOOdubs / ZOOsubs',
+    architecture: 'Cloud dubbing platform · ZOO Digital',
+    role: 'Virtual rythmo-bands, distributed casting and browser recording with automated sound checks.',
+  },
+  {
+    name: 'Yella Umbrella Stellar',
+    architecture: 'Cloud localisation suite · Yella Umbrella',
+    role: 'Audio description, subtitling and accessibility, with decibel-metered waveforms, auto-dipping and NMT/TTS tools.',
+  },
+  {
+    name: 'TRADILEX',
+    architecture: 'Open-access DAT platform · UNED TRADIT',
+    role: 'Didactic audiovisual translation modules with pre-timed templates and assessment rubrics.',
+  },
+  {
+    name: 'Google Gemini',
+    architecture: 'Frontier MLLM · Google DeepMind',
+    role: 'Native multimodal model replacing Bard in February 2024, processing synchronised video, audio and text.',
+  },
+  {
+    name: 'ChatGPT',
+    architecture: 'Frontier conversational LLM · OpenAI',
+    role: 'General-purpose translation, prone to timecode drift and omission without structured prompting.',
+  },
+  {
+    name: 'Microsoft Copilot',
+    architecture: 'Enterprise assistant · Microsoft',
+    role: 'Document search and text synthesis built on OpenAI models, not timecode-bound media localisation.',
+  },
+]
